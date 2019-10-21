@@ -1,1 +1,0 @@
-Edited by Ross Starkey on 14th September 2019.
