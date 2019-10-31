@@ -30,7 +30,22 @@ Use "Single responsible principle" coined by @UncleBobMartin :)
 
 #### Symbol Naming
 Make class and file names the same 
+Class names are Pascal case
+Properties and Methods should be lower camel case
 Constants should be camel case
+
+Imports
+* Put 3rd party imports at first and any local imports below
+
+Immutability
+Use this wherever possible to avoid unexpected changes. For example, when updating and object use the Object.assign method to make a copy of the original object then use the .contact function to update update the original object with the new data:
+E.g
+
+`enroll(classId){
+this.currentUser = Object.assign({}, this.currentUser,
+{classes: this.currentUser.classes.concat(classId)});}`
+   
+The above code makes a copy of the classes array object then adds the new classId and returns the new classes array it has not updated the original classes array 
 
 #### Try to be dry (don't reuse code)
 
