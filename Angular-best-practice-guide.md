@@ -47,5 +47,16 @@ this.currentUser = Object.assign({}, this.currentUser,
    
 The above code makes a copy of the classes array object then adds the new classId and returns the new classes array it has not updated the original classes array 
 
+#### Recommended Modules
+Core Module - 
+* Should contain any shared singleton services that are shared across multiple modules in the App.
+* The core module should also contain any app-level components.
+
+Shared Module
+* The shared module should contain any shared components, directives, and pipes. A good example of a shared component would be a loading spinner component, if that component is used throughout the application.
+
+Feature Module
+* These are modules that are used to group together feature-level services, components, directives, and pipes.
+
 #### Try to be dry (don't reuse code)
 
