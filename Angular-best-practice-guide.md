@@ -86,5 +86,20 @@ Consider always using the 'Injectable' decorator even if nothing is currently be
 Only register services where needed, for example if a service is needed throughout the app register in the Core module. If the service is only required in a feature module register it there. Technically all modules are registered in the App Module but it makes for a better design pattern to register services this way.
 
 
- 
+ #### Performance 
 
+AOT: Use Angular CLI as this helps with performance as it utilises such things as Ahead of Time compiler (AOT)
+
+Lazy Loading Feature Modules: Best practice recommends you lazy load Feature Modules only eagerly load modules that are needed when page first loads. This is achieved by adding Child Routes to modules where needed.
+
+Bundle sizes: Keep an eye on Bundle sizes. This can be achieved by using tools like Source Map. This will generate a map of your bundles.
+Things to consider when importing features into your components.
+Only import the required feature needed, so for example when using RXJS don't import the whole package
+
+E.g {Observable, Subject} from 'rxjs/RX'
+
+Instead just import the required feature
+
+E.g {Observable} from 'rxjs/Observable' and {Subject} from 'rxjs/Subject'
+
+Pipes: Never use in-pure pipes as this can be expensive. An in-pure pipe is any pipe where the 'pure' directive is set to false.Instead consider either sorting the code in the component or making the pipe 'pure' using imutability
