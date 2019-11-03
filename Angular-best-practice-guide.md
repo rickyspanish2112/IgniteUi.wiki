@@ -58,5 +58,14 @@ Shared Module
 Feature Module
 * These are modules that are used to group together feature-level services, components, directives, and pipes.
 
+#### Prefixing Component selectors
+These should be declared using sensible prefixes, for example:
+Components within the core module, could be prefixed with _'helios'_ denoting this module relates to the entire App. Components relating to a CDS Declaration could be prefixed as _'cdsDec'_
+
+**Example**
+* helios-nav-bar
+* cdsDec-header
+
+
 #### Try to be dry (don't reuse code)
 
