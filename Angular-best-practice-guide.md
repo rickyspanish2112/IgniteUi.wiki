@@ -4,7 +4,7 @@ Remember **LIFT**
 * Flattest structure possible 
 * Try to be dry (don't reuse code)
 
-_Consider using the Angular CLI as this will use best practice out of the box!_
+_Consider using the Angular CLI as this will use some best practices out of the box!_
 
 As rule of thumb, never have more than 7 files in 1 folder
 
@@ -15,7 +15,8 @@ I.e. Have a folders for:
 * CRM
 * NCTS
 
-_Only use one component per file_
+* If you HTML or CSS are more then 3 lines consider extracting from the component file
+* Only use one component per file
 
 #### Identify code at a glance
 Use CLI as this will use best practice in terms of file/folder naming conventions.
@@ -28,6 +29,9 @@ Example files names:
 #### Single Responsibility Principle
 Use "Single responsible principle" coined by @UncleBobMartin :)
 
+#### Try to be dry (don't reuse code)
+This basically means abstract complex logic into its own class which can be used in multiple places throughout the app.
+
 #### Symbol Naming
 Make class and file names the same 
 Class names are Pascal case
@@ -37,7 +41,7 @@ Constants should be camel case
 Imports
 * Put 3rd party imports at first and any local imports below
 
-Immutability
+#### Immutability
 Use this wherever possible to avoid unexpected changes. For example, when updating and object use the Object.assign method to make a copy of the original object then use the .contact function to update update the original object with the new data:
 E.g
 
@@ -66,6 +70,13 @@ Components within the core module, could be prefixed with _'helios'_ denoting th
 * helios-nav-bar
 * cdsDec-header
 
+#### Ordering Properties, Functions, Fields, Lifecycle Hooks, etc.
 
-#### Try to be dry (don't reuse code)
+1. Properties
+2. Functions
+
+Place public members before private members
+_Note: members are public by default so add private key word to private methods!
+
+
 
