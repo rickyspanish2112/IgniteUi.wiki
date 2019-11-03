@@ -29,6 +29,8 @@ Example files names:
 #### Single Responsibility Principle
 Use "Single responsible principle" coined by @UncleBobMartin :)
 
+For example a component should have no concept of how to retrieve data from a specific endpoint. This should be the responsibility of the service. The component  should just invoke a service to retrieve the data.
+
 #### Try to be dry (don't reuse code)
 This basically means abstract complex logic into its own class which can be used in multiple places throughout the app.
 
@@ -78,5 +80,11 @@ Components within the core module, could be prefixed with _'helios'_ denoting th
 Place public members before private members
 _Note: members are public by default so add private key word to private methods!
 
+#### Services
+Consider always using the 'Injectable' decorator even if nothing is currently being injected as you may forget to add the decorator at a later stage.
 
+Only register services where needed, for example if a service is needed throughout the app register in the Core module. If the service is only required in a feature module register it there. Technically all modules are registered in the App Module but it makes for a better design pattern to register services this way.
+
+
+ 
 
