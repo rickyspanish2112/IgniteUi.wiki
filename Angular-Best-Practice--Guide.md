@@ -18,23 +18,23 @@ I.e. Have a folders for:
 * If you HTML or CSS are more then 3 lines consider extracting from the component file
 * Only use one component per file
 
-#### Identify code at a glance
+### Identify code at a glance
 Use CLI as this will use best practice in terms of file/folder naming conventions.
 Example files names: 
 * Component files should be names <file name>.component.ts
 * Service files should be named <file name>.service.ts
 
-#### Flattest structure possible
+### Flattest structure possible
 
-#### Single Responsibility Principle
+### Single Responsibility Principle
 Use "Single responsible principle" coined by @UncleBobMartin :)
 
 For example a component should have no concept of how to retrieve data from a specific endpoint. This should be the responsibility of the service. The component  should just invoke a service to retrieve the data.
 
-#### Try to be dry (don't reuse code)
+### Try to be dry (don't reuse code)
 This basically means abstract complex logic into its own class which can be used in multiple places throughout the app.
 
-#### Symbol Naming
+### Symbol Naming
 Make class and file names the same 
 Class names are Pascal case
 Properties and Methods should be lower camel case
@@ -43,7 +43,7 @@ Constants should be camel case
 Imports
 * Put 3rd party imports at first and any local imports below
 
-#### Immutability
+### Immutability
 Use this wherever possible to avoid unexpected changes. For example, when updating and object use the Object.assign method to make a copy of the original object then use the .contact function to update update the original object with the new data:
 E.g
 
@@ -53,7 +53,7 @@ this.currentUser = Object.assign({}, this.currentUser,
    
 The above code makes a copy of the classes array object then adds the new classId and returns the new classes array it has not updated the original classes array 
 
-#### Recommended Modules
+### Recommended Modules
 Core Module - 
 * Should contain any shared singleton services that are shared across multiple modules in the App.
 * The core module should also contain any app-level components.
@@ -64,7 +64,7 @@ Shared Module
 Feature Module
 * These are modules that are used to group together feature-level services, components, directives, and pipes.
 
-#### Prefixing Component selectors
+### Prefixing Component selectors
 These should be declared using sensible prefixes, for example:
 Components within the core module, could be prefixed with _'helios'_ denoting this module relates to the entire App. Components relating to a CDS Declaration could be prefixed as _'cdsDec'_
 
@@ -72,7 +72,7 @@ Components within the core module, could be prefixed with _'helios'_ denoting th
 * helios-nav-bar
 * cdsDec-header
 
-#### Ordering Properties, Functions, Fields, Lifecycle Hooks, etc.
+### Ordering Properties, Functions, Fields, Lifecycle Hooks, etc.
 
 1. Properties
 2. Functions
@@ -80,13 +80,12 @@ Components within the core module, could be prefixed with _'helios'_ denoting th
 Place public members before private members
 _Note: members are public by default so add private key word to private methods!
 
-#### Services
+### Services
 Consider always using the 'Injectable' decorator even if nothing is currently being injected as you may forget to add the decorator at a later stage.
 
 Only register services where needed, for example if a service is needed throughout the app register in the Core module. If the service is only required in a feature module register it there. Technically all modules are registered in the App Module but it makes for a better design pattern to register services this way.
 
-
- #### Performance 
+### Performance 
 
 AOT: Use Angular CLI as this helps with performance as it utilises such things as Ahead of Time compiler (AOT)
 
