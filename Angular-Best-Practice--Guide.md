@@ -8,7 +8,7 @@ _Consider using the Angular CLI as this will use some best practices out of the 
 
 As rule of thumb, never have more than 7 files in 1 folder
 
-#### Locate code quickly
+### Locate code quickly
 Split files by feature area
 I.e. Have a folders for: 
 * CDS Declaration
